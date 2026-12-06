@@ -46,10 +46,10 @@ Die Python-Analyse startet mit den mitgelieferten Dateien `fre_mtpl2_policies.cs
 
 ```bash
 python -m pip install numpy pandas statsmodels scikit-learn matplotlib
-python insurance.py
-python frequency_model.py
+python baseline.py
+python model_comparison.py
 ```
 
-`insurance.py` erzeugt den Split für Seed 42 und berechnet die Baseline. `frequency_model.py` verwendet denselben Split für den Modellvergleich und erstellt die Abbildungen. Weitere Grafiken zeigen den [Gesamtschaden im Testbestand](figures/01_gesamtschaden.png) und den [Schadenbetrag je Versicherungsjahr nach Risikogruppe](figures/03_risikogruppen.png).
+`baseline.py` erzeugt den Split für Seed 42 und berechnet die Baseline. `model_comparison.py` verwendet denselben Split für den Modellvergleich und erstellt die Abbildungen. Weitere Grafiken zeigen den [Gesamtschaden im Testbestand](figures/01_gesamtschaden.png) und den [Schadenbetrag je Versicherungsjahr nach Risikogruppe](figures/03_risikogruppen.png).
 
-Die [Zusammenfassung](sensitivity_summary.csv) und die [Ergebnisse je Seed](sensitivity_seeds.csv) sind bereits enthalten. Der vollständige Lauf lässt sich mit `python sensitivity.py` wiederholen.
+Die [Zusammenfassung](sensitivity_summary.csv) und die [Ergebnisse je Seed](sensitivity_seeds.csv) sind bereits enthalten. Der vollständige Lauf lässt sich mit `python sensitivity_analysis.py` wiederholen.
