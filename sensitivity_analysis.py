@@ -70,3 +70,8 @@ print(comparison_seeds.groupby("Schadenhöhe", sort=False).mean().round(2))
 
 print("\nMittlere absolute Abweichung über die Seeds (%)")
 print(comparison_seeds.abs().groupby("Schadenhöhe", sort=False).mean().round(2))
+
+group_wins = comparison_seeds["Poisson + Gruppenhöhe"].abs() < comparison_seeds["Durchschnitt"].abs()
+
+print("\nAnzahl der Splits mit kleinerer absoluter Abweichung als die Baseline")
+print(group_wins.groupby(level="Schadenhöhe", sort=False).sum())

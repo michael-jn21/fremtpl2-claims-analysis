@@ -2,7 +2,7 @@
 
 Wie genau lässt sich der Gesamtschaden eines Versicherungsbestands vorhersagen? Anhand von 678.013 französischen Kfz-Haftpflichtpolicen und 26.444 zugeordneten Einzelschäden vergleiche ich drei Modelle für Schadenhäufigkeit und Schadenhöhe.
 
-Über 1.000 zufällige Aufteilungen in Trainings- und Testdaten beträgt die mittlere absolute Abweichung der einfachen Baseline vom beobachteten Gesamtschaden 16,30 %. Mit Bonus-Malus, Fahreralter und gruppenspezifischen Schadenhöhen sind es 15,70 %. Einen größeren Unterschied machen vier einzelne Großschäden.
+Über 1.000 zufällige Aufteilungen in Trainings- und Testdaten beträgt die mittlere absolute prozentuale Abweichung der einfachen Baseline vom beobachteten Gesamtschaden 16,30 %. Mit Bonus-Malus, Fahreralter und gruppenspezifischen Schadenhöhen sind es 15,70 %. Einen größeren Unterschied machen vier einzelne Großschäden.
 
 ## Drei Modelle im Vergleich
 
@@ -34,12 +34,19 @@ Die Tabelle zeigt die mittlere absolute prozentuale Abweichung. Für jeden Testb
 | 1.000.000 € | 8,70 % | 8,70 % | 8,56 % |
 | 500.000 € | 6,58 % | 6,58 % | 6,52 % |
 
+Ohne Kappung liegt das Gruppenmodell in 636 von 1.000 Aufteilungen näher am beobachteten Gesamtschaden als die Baseline. Bei einer Obergrenze von 1 Mio. € sind es 544, bei 500.000 € nur noch 537 Aufteilungen.
+
 Vier der 26.444 zugeordneten Schäden übersteigen 500.000 €, drei davon auch 1 Mio. €. Ob diese Fälle im Training oder im Test landen, hat großen Einfluss auf die Prognose. Bei einer Obergrenze von 500.000 € beträgt der Abstand zwischen Baseline und Gruppenmodell nur noch rund 0,06 Prozentpunkte. Die 6,52 % des Gruppenmodells beschreiben also die Prognose des gekappten Gesamtschadens. Alle 1.000 Aufteilungen verwenden dieselben Ausgangsdaten.
 
 ## Datenaufbereitung und Reproduktion
 
-Die Ausgangsdaten bestehen aus einer Tabelle mit einer Zeile je Police und einer zweiten mit einer Zeile je Einzelschaden. Beide sind über die Policennummer `idpol` verknüpft. Die beiden Ausgangstabellen habe ich über Kaggle bezogen ([freMTPL2](https://www.kaggle.com/datasets/karansarpal/fremtpl2-french-motor-tpl-insurance-claims)).
+Die Tabellen freMTPL2freq und freMTPL2sev stammen aus dem R-Paket CASdatasets von Christophe Dutang und Arthur Charpentier. Für diese Analyse habe ich die von Karan Sarpal auf [Kaggle bereitgestellten CSV-Dateien](https://www.kaggle.com/datasets/karansarpal/fremtpl2-french-motor-tpl-insurance-claims) verwendet. Sie enthalten 678.013 Policen und 26.639 Schadeneinträge, davon 26.444 mit passender Police. Die Datei fre_mtpl2_policies.csv habe ich mit [prepare_policies.sql](prepare_policies.sql) aus beiden Tabellen erstellt.
 
+Datensammlung: Dutang, C., Charpentier, A. & Gallic, E. (2024). Insurance dataset. Recherche Data Gouv. DOI: [10.57745/P0KHAG](https://doi.org/10.57745/P0KHAG).
+
+Die Ausgangsdaten bestehen aus einer Tabelle mit einer Zeile je Police und einer zweiten mit einer Zeile je Einzelschaden. Beide sind über die Policennummer `idpol` verknüpft. 
+
+Über alle Policen summiert sich claimnb auf 36.102 gemeldete Schäden. Den Policen lassen sich 26.444 Einzelschäden zuordnen. Je 100 Versicherungsjahre ergeben sich damit 10,07 gemeldete bzw. 7,38 zugeordnete Schäden.
 Bei 9.117 Policen weicht die gemeldete Anzahl `claimnb` von der Zahl der zuordenbaren Schadeneinträge ab. Außerdem haben 195 der 26.639 Schadeneinträge keine passende Police. Damit Häufigkeit und Höhe dieselben Schäden abbilden, zähle und summiere ich die zugeordneten Einträge je Police. Ein `LEFT JOIN` erhält auch Policen ohne Schadeneintrag. Sie gehen mit null erfassten Schäden und 0 € erfasster Schadensumme ein. Die SQL-Abfragen und Datenprüfungen stehen in [prepare_policies.sql](prepare_policies.sql).
 
 Die Python-Analyse startet mit den mitgelieferten Dateien `fre_mtpl2_policies.csv` (eine Zeile je Police) und `freMTPL2sev.csv` (Einzelschäden). Die folgenden Befehle im Projektordner installieren die benötigten Pakete und reproduzieren den Vergleich für Seed 42.
